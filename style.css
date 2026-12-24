@@ -1,0 +1,319 @@
+/* ==========================================================
+   COLOURS (unchanged theme: near-black, flips to light on light-mode devices)
+   ========================================================== */
+:root {
+  --bg: #09090b;
+  --fg: #fafafa;
+  --muted: #a1a1aa;
+  --line: rgba(255, 255, 255, 0.12);
+  --hover: rgba(255, 255, 255, 0.08);
+  --card: rgba(255, 255, 255, 0.04);
+  --nav-bg: rgba(9, 9, 11, 0.85);
+  color-scheme: dark;
+}
+@media (prefers-color-scheme: light) {
+  :root {
+    --bg: #fafafa;
+    --fg: #09090b;
+    --muted: #71717a;
+    --line: rgba(9, 9, 11, 0.12);
+    --hover: rgba(9, 9, 11, 0.06);
+    --card: rgba(255, 255, 255, 0.7);
+    --nav-bg: rgba(250, 250, 250, 0.85);
+    color-scheme: light;
+  }
+}
+
+/* ---------- Basics ---------- */
+* { box-sizing: border-box; }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  font-size: 1.05rem;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+/* Particle background (unchanged) */
+#particles {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+}
+
+main { position: relative; z-index: 1; }
+
+a { color: inherit; text-decoration: none; }
+:focus-visible { outline: 2px solid var(--fg); outline-offset: 3px; border-radius: 6px; }
+.muted { color: var(--muted); }
+
+/* Page width. Side padding also respects phone notches. */
+.wrap {
+  max-width: 64rem;
+  margin: 0 auto;
+  padding-left: max(1.25rem, env(safe-area-inset-left));
+  padding-right: max(1.25rem, env(safe-area-inset-right));
+}
+
+/* ==========================================================
+   NAVBAR
+   ========================================================== */
+.nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 50;
+  padding-top: env(safe-area-inset-top);
+  border-bottom: 1px solid transparent;
+  transition: background 0.3s, border-color 0.3s;
+}
+.nav.scrolled {
+  background: var(--nav-bg);
+  border-bottom-color: var(--line);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+}
+.nav-inner {
+  max-width: 64rem;
+  margin: 0 auto;
+  height: 4rem;
+  padding: 0 max(1.25rem, env(safe-area-inset-left));
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.brand {
+  font-weight: 700;
+  font-size: 1.2rem;
+  letter-spacing: -0.02em;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+}
+
+.menu { display: flex; align-items: center; gap: 0.25rem; }
+.menu a {
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  padding: 0 0.9rem;
+  border-radius: 999px;
+  color: var(--muted);
+  font-size: 0.95rem;
+  transition: color 0.2s, background 0.2s;
+}
+.menu a:hover { color: var(--fg); background: var(--hover); }
+.menu a.active { color: var(--fg); background: var(--hover); }
+
+/* The menu button only appears on phones, and only when JavaScript works */
+.burger {
+  display: none;
+  width: 2.75rem;
+  height: 2.75rem;
+  border: 1px solid var(--line);
+  border-radius: 0.7rem;
+  background: transparent;
+  color: var(--fg);
+  font-size: 1.1rem;
+  cursor: pointer;
+}
+
+/* PHONES: links hide in a drop-down panel */
+@media (max-width: 767px) {
+  .js .burger { display: block; }
+  .js .menu {
+    display: none;
+    position: absolute;
+    top: calc(100% + 0.25rem);
+    left: 1rem;
+    right: 1rem;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.15rem;
+    padding: 0.5rem;
+    background: var(--bg);
+    border: 1px solid var(--line);
+    border-radius: 1rem;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.3);
+  }
+  .js .menu.open { display: flex; }
+  .menu a { min-height: 48px; border-radius: 0.7rem; font-size: 1.05rem; }
+}
+
+/* ==========================================================
+   HOME
+   ========================================================== */
+.hero {
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding-top: 6rem;
+  padding-bottom: 4rem;
+}
+.handle {
+  margin: 0 0 0.75rem;
+  font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  font-size: 0.95rem;
+  color: var(--muted);
+}
+.hero h1 {
+  margin: 0;
+  font-size: clamp(2.6rem, 10vw, 5rem);   /* grows and shrinks with the screen */
+  line-height: 1.05;
+  font-weight: 700;
+  letter-spacing: -0.035em;
+}
+.tagline { margin: 0.9rem 0 0; font-size: clamp(1.1rem, 3.5vw, 1.4rem); font-weight: 500; }
+.bio { margin: 1rem 0 0; max-width: 34rem; color: var(--muted); }
+
+.actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 2rem; }
+
+.btn {
+  min-height: 48px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0 1.4rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  font-weight: 600;
+  transition: background 0.2s, transform 0.2s;
+}
+.btn:hover { background: var(--hover); }
+.btn.primary { background: var(--fg); color: var(--bg); border-color: var(--fg); }
+.btn.primary:hover { opacity: 0.88; background: var(--fg); }
+.btn.small { min-height: 42px; padding: 0 1.1rem; font-size: 0.95rem; }
+
+.icons { list-style: none; display: flex; flex-wrap: wrap; gap: 0.75rem; margin: 1.75rem 0 0; padding: 0; }
+.icons a {
+  width: 2.9rem;
+  height: 2.9rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  font-size: 1.1rem;
+  transition: background 0.2s, transform 0.2s;
+}
+.icons a:hover { background: var(--hover); }
+
+/* ==========================================================
+   SECTIONS
+   ========================================================== */
+.block { padding-top: 3.5rem; padding-bottom: 3.5rem; scroll-margin-top: 3rem; border-top: 1px solid var(--line); }
+.block h2 { margin: 0 0 1.5rem; font-size: clamp(1.6rem, 5vw, 2.2rem); letter-spacing: -0.025em; line-height: 1.15; }
+.block p { margin: 0 0 1rem; }
+
+/* Cards: slightly see-through so the particles show behind them */
+.card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+  padding: 1.4rem;
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  transition: transform 0.25s, border-color 0.25s;
+}
+/* Hover lift only on devices with a mouse (not on phones) */
+@media (hover: hover) {
+  .card:hover { transform: translateY(-4px); border-color: var(--muted); }
+}
+
+/* A "grid" fits as many columns as there is room for, then stacks on small screens */
+.grid { display: grid; gap: 1rem; }
+.skills-grid   { grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); }
+.projects-grid { grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr)); }
+.contact-grid  { grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr)); }
+
+/* About: one column on phones, two on computers */
+.about-grid { display: grid; gap: 2rem; grid-template-columns: 1fr; }
+@media (min-width: 900px) { .about-grid { grid-template-columns: 1.4fr 1fr; align-items: start; } }
+
+.facts dl { margin: 0; }
+.facts dl > div { padding: 0.75rem 0; border-bottom: 1px solid var(--line); }
+.facts dl > div:first-child { padding-top: 0; }
+.facts dl > div:last-child  { border-bottom: 0; padding-bottom: 0; }
+.facts dt { font-size: 0.85rem; color: var(--muted); }
+.facts dd { margin: 0; font-weight: 500; }
+
+/* Skills and project cards */
+.ico-lg { font-size: 1.8rem; margin-bottom: 0.75rem; display: block; }
+.card h3 { margin: 0 0 0.4rem; font-size: 1.2rem; letter-spacing: -0.01em; }
+.card p { margin: 0 0 1rem; color: var(--muted); }
+.card .btn { margin-top: 0.25rem; }
+
+.tag-group { margin: 2rem 0 1rem; }
+.tag-group h3 { margin: 0 0 0.75rem; font-size: 1rem; color: var(--muted); font-weight: 600; }
+.tags { list-style: none; display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0 0 1rem; padding: 0; }
+.tags li { padding: 0.25rem 0.85rem; border: 1px solid var(--line); border-radius: 999px; font-size: 0.9rem; font-weight: 500; }
+
+/* Contact cards */
+.contact-card { display: flex; align-items: center; gap: 0.9rem; padding: 0.9rem 1rem; min-height: 4.5rem; }
+.ico { flex: none; width: 1.5rem; text-align: center; font-size: 1.25rem; color: var(--muted); }
+.info { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+a.info:hover .value { text-decoration: underline; }
+.label { font-size: 0.85rem; color: var(--muted); }
+.value { overflow-wrap: anywhere; }   /* long links wrap on phones */
+.copy-btn {
+  flex: none;
+  width: 2.75rem;
+  height: 2.75rem;
+  border: 1px solid var(--line);
+  border-radius: 0.6rem;
+  background: transparent;
+  color: var(--fg);
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.copy-btn:hover { background: var(--hover); }
+
+/* Footer */
+.footer { padding-top: 2rem; padding-bottom: 3rem; border-top: 1px solid var(--line); color: var(--muted); font-size: 0.9rem; }
+.footer p { margin: 0; }
+.hint { margin-top: 0.25rem !important; }
+
+/* "Copied" message */
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: max(1.5rem, env(safe-area-inset-bottom));
+  transform: translate(-50%, 1rem);
+  padding: 0.6rem 1.2rem;
+  border-radius: 999px;
+  background: var(--fg);
+  color: var(--bg);
+  font-size: 0.95rem;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s, transform 0.25s;
+  z-index: 60;
+}
+.toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+/* Fade-in on scroll. Items start hidden only when JavaScript is on. */
+.js .reveal { opacity: 0; transform: translateY(18px); transition: opacity 0.6s, transform 0.6s; }
+.js .reveal.in { opacity: 1; transform: none; }
+
+/* Small phones */
+@media (max-width: 480px) {
+  .block { padding-top: 2.5rem; padding-bottom: 2.5rem; }
+  .btn:not(.small) { flex: 1 1 100%; }   /* big buttons fill the width, easy to tap */
+}
+
+/* Less motion for people who ask for it */
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; }
+  .js .reveal { opacity: 1; transform: none; }
+}

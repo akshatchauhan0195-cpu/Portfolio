@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<!-- Tells the browser "this is an HTML5 page". Always keep it first. -->
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <!-- Makes the page fit phone screens (viewport-fit=cover also handles phones with a notch) -->
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#09090b" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#fafafa" media="(prefers-color-scheme: light)">
+  <meta name="description" content="Akshat Chauhan, First Year student and an emerging developer.">
+  <title>Akshat Chauhan | Portfolio</title>
+
+  <!-- Adds the class "js" so the CSS knows JavaScript is available -->
+  <script>document.documentElement.classList.add('js');</script>
+
+  <!-- Font Awesome icons (loaded from the internet) and our own design file -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <!-- Particle background, drawn by script.js -->
+  <canvas id="particles" aria-hidden="true"></canvas>
+
+  <!-- ========== NAVBAR ==========
+       Fixed at the top. On phones the links hide behind the menu button. -->
+  <header class="nav" id="nav">
+    <div class="nav-inner">
+      <a class="brand" href="#home" aria-label="Back to top">AC</a>
+
+      <button class="burger" id="burger" type="button" aria-expanded="false" aria-controls="menu" aria-label="Open menu">
+        <i class="fa-solid fa-bars" aria-hidden="true"></i>
+      </button>
+
+      <nav class="menu" id="menu" aria-label="Main">
+        <a href="#home" class="active">Home</a>
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#contact">Contact</a> 
+      </nav>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- ========== HOME ========== -->
+    <section class="hero wrap" id="home">
+      <p class="handle">infinity_6363</p>
+      <h1>Akshat Chauhan</h1>
+      <p class="tagline">First Year student and an emerging developer</p>
+      <p class="bio">
+        I love to code, solve problems in online contests and build things of my own.
+        Welcome to my little corner of the internet.
+      </p>
+
+      <div class="actions">
+        <a class="btn primary" href="#projects">See my projects</a>
+        <a class="btn" href="#contact">Get in touch</a>
+      </div>
+
+      <ul class="icons">
+        <li><a href="https://github.com/akshatchauhan0195-cpu" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub"><i class="fa-brands fa-github" aria-hidden="true"></i></a></li>
+        <li><a href="https://www.linkedin.com/in/akshat-chauhan-abaa0b423/" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn"><i class="fa-brands fa-linkedin-in" aria-hidden="true"></i></a></li>
+        <li><a href="mailto:akshatchauhan0195@gmail.com" aria-label="Email" title="Email"><i class="fa-solid fa-envelope" aria-hidden="true"></i></a></li>
+      </ul>
+    </section>
+
+    <!-- ========== ABOUT ==========
+         Two columns on computers (text + facts), stacked on phones.
+         Edit the text so it sounds like you! -->
+    <section class="block wrap" id="about">
+      <h2 class="reveal">About me</h2>
+      <div class="about-grid">
+        <div class="reveal">
+          <p>
+            Hi, myself Akshat from Dehradun. I am a first year student and an emerging
+            developer who loves to code.
+          </p>
+          <p>
+            I have taken part in many online competitive programming contests. They keep me
+            practising how to break a problem into small steps and turn it into working code,
+            quickly and carefully.
+          </p>
+          <p>
+            I also build projects of my own, like a music player in Java and an AI chat room
+            where you guess who you are talking to. I recently started learning web
+            development, and this website is my first one, made with HTML, CSS and JavaScript.
+          </p>
+        </div>
+
+        <!-- Quick facts card -->
+        <aside class="card facts reveal" aria-label="Quick facts">
+          <dl>
+            <div><dt>Based in</dt><dd>Dehradun</dd></div>
+            <div><dt>Studying</dt><dd>First year student</dd></div>
+            <div><dt>Into</dt><dd>Competitive programming, online esports, gaming with music</dd></div>
+            <div><dt>Learning</dt><dd>Web development</dd></div>
+          </dl>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ========== SKILLS ========== -->
+    <section class="block wrap" id="skills">
+      <h2 class="reveal">Skills</h2>
+      <div class="grid skills-grid">
+        <article class="card reveal">
+          <i class="fa-brands fa-java ico-lg" aria-hidden="true"></i>
+          <h3>Java</h3>
+          <p>An object-oriented language. I used it to build my music player.</p>
+        </article>
+        <article class="card reveal">
+          <i class="fa-solid fa-bolt ico-lg" aria-hidden="true"></i>
+          <h3>C++</h3>
+          <p>A fast, powerful language that is popular for problem solving and programming contests.</p>
+        </article>
+        <article class="card reveal">
+          <i class="fa-brands fa-js ico-lg" aria-hidden="true"></i>
+          <h3>JavaScript</h3>
+          <p>The language of the web. I use it to make this site interactive, from the particles to the copy buttons.</p>
+        </article>
+      </div>
+
+      <div class="tag-group reveal">
+        <h3>Also</h3>
+        <ul class="tags">
+          <li>Competitive programming</li>
+          <li>Problem solving</li>
+          <li>HTML &amp; CSS</li>
+          <li>Online esports</li>
+        </ul>
+      </div>
+      <p class="muted reveal">I also love to compete in online esports and play games with music on.</p>
+    </section>
+
+    <!-- ========== PROJECTS ==========
+         To add a project, copy one <article> block and edit it.
+         Tip: add what the project can do (features) and what you learned. -->
+    <section class="block wrap" id="projects">
+      <h2 class="reveal">Projects</h2>
+      <div class="grid projects-grid">
+
+        <article class="card reveal">
+          <i class="fa-solid fa-music ico-lg" aria-hidden="true"></i>
+          <h3>Music player</h3>
+          <p>
+            A music player built using Java. It brings together two things I enjoy,
+            coding and music.
+          </p>
+          <ul class="tags"><li>Java</li><li>Music</li></ul>
+          <!-- Change this link to the project's own GitHub page when you have one -->
+          <a class="btn small" href="https://github.com/akshatchauhan0195-cpu" target="_blank" rel="noopener">
+            <i class="fa-brands fa-github" aria-hidden="true"></i> View on GitHub
+          </a>
+        </article>
+
+        <article class="card reveal">
+          <i class="fa-solid fa-robot ico-lg" aria-hidden="true"></i>
+          <h3>AI chat room</h3>
+          <p>
+            A chat room where you talk to someone and have to guess whether it is an AI or a
+            real person. It is a Turing-test style game about how human an AI can sound.
+          </p>
+          <ul class="tags"><li>AI</li><li>Chat</li><li>Guessing game</li></ul>
+          <a class="btn small" href="https://github.com/akshatchauhan0195-cpu" target="_blank" rel="noopener">
+            <i class="fa-brands fa-github" aria-hidden="true"></i> View on GitHub
+          </a>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- ========== CONTACT ========== -->
+    <section class="block wrap" id="contact">
+      <h2 class="reveal">Contact</h2>
+      <p class="muted reveal">Want to talk about code, contests or games? Reach out any time.</p>
+      <div class="grid contact-grid">
+
+        <!-- Discord can't be opened from a link, so it has a copy button -->
+        <div class="card contact-card reveal">
+          <i class="fa-brands fa-discord ico" aria-hidden="true"></i>
+          <span class="info"><span class="label">Discord</span><span class="value">infinity_6363</span></span>
+          <button class="copy-btn" type="button" data-copy="infinity_6363" data-name="Discord ID" aria-label="Copy Discord ID">
+            <i class="fa-regular fa-copy" aria-hidden="true"></i>
+          </button>
+        </div>
+
+        <div class="card contact-card reveal">
+          <i class="fa-solid fa-envelope ico" aria-hidden="true"></i>
+          <a class="info" href="mailto:akshatchauhan0195@gmail.com">
+            <span class="label">Email</span><span class="value">akshatchauhan0195@gmail.com</span>
+          </a>
+          <button class="copy-btn" type="button" data-copy="akshatchauhan0195@gmail.com" data-name="Email" aria-label="Copy email address">
+            <i class="fa-regular fa-copy" aria-hidden="true"></i>
+          </button>
+        </div>
+
+        <div class="card contact-card reveal">
+          <i class="fa-brands fa-github ico" aria-hidden="true"></i>
+          <a class="info" href="https://github.com/akshatchauhan0195-cpu" target="_blank" rel="noopener">
+            <span class="label">GitHub</span><span class="value">github.com/akshatchauhan0195-cpu</span>
+          </a>
+        </div>
+
+        <div class="card contact-card reveal">
+          <i class="fa-brands fa-linkedin-in ico" aria-hidden="true"></i>
+          <a class="info" href="https://www.linkedin.com/in/akshat-chauhan-abaa0b423/" target="_blank" rel="noopener">
+            <span class="label">LinkedIn</span><span class="value">linkedin.com/in/akshat-chauhan</span>
+          </a>
+        </div>
+
+      </div>
+    </section>
+
+    <footer class="footer wrap">
+      <p>&copy; 2026 Akshat Chauhan</p>
+      <p class="hint">click the particles</p>
+    </footer>
+
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="script.js"></script>
+</body>
+</html>
