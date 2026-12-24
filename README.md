@@ -24,3 +24,5 @@ My personal portfolio website. I'm a first-year student from Dehradun who loves 
 ## Contact
 
 - GitHub: [@akshatchauhan0195-cpu](https://github.com/akshatchauhan0195-cpu)
+- Email: [akshatchauhan0195@gmail.com](mailto:akshatchauhan0195@gmail.com)
+- Discord: `infinity_6363`
